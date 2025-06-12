@@ -2,56 +2,58 @@
 applyTo: "src/pages/_*/*.astro"
 ---
 
-# Pictures
+# Refactor `<picture>` and `<img>` to Astro Components
 
-Replace the `<picture>` tag and inner `<img>` tag with a `<Picture/>` component imported from `astro:assets`.
+1. **Preserve the original frontmatter**  
+   Always keep the original frontmatter (including comments) at the top of the file.
 
-Extract the src string from remote URLs into variables in the frontmatter, and use these variables in the `<Picture/>` component. Extend the existing frontmatter if present.
+2. **Assign remote image URLs to variables**  
+   For each remote image or icon, assign its URL to a variable at the top of the file. Example:
 
-Preserve applied classes and alt text, remove static heights/widths.
+   ```astro
+   const building16 = "https://example.com/building16.jpg";
+   const angleArrow = "https://example.com/angle-arrow.svg";
+   ```
 
-## Example
+3. **Replace the `<picture>` block**  
+   Change the original `<picture>` element and its contents to use the Astro `<Picture />` component:
 
-Given the following code:
+   - Set `src` to your image variable (e.g., `building16`).
+   - **If the image is a raster image (JPG, PNG, etc.), add `formats={["webp"]}`. Do not add this for SVGs.**
+   - Set `alt` as before.
+   - Use `pictureAttributes={{ class: "cs-picture" }}` to keep the class.
+   - Preserve any pre-existing style classes.
+   - **Preserve any `width` and `height` attributes** from the original `<img>` as props on `<Picture />`.
 
-```html
-<picture class="cs-picture">
-  <source
-    media="(max-width: 600px)"
-    srcset="https://example.com/building.jpg"
-  />
-  <source
-    media="(min-width: 601px)"
-    srcset="https://example.com/building.jpg"
-  />
-  <img
-    loading="lazy"
-    decoding="async"
-    src="https://example.com/building.jpg"
-    alt="building"
-    width="413"
-    height="429"
-  />
-</picture>
-```
+4. **Replace the `<img>` icon**  
+   Change the `<img>` tag for the icon to the Astro `<Image />` component:
+   - Set `src` to your icon variable (e.g., `angleArrow`).
+   - Set `alt` as before.
+   - **Preserve any `width` and `height` attributes** from the original `<img>` as props on `<Image />`.
+   - **Do not add `formats` for SVGs.**
 
-Refactor to the following code:
+**Example:**
 
 ```astro
 ---
-/* Pre-Existing Frontmatter goes here. */
-import { Picture } from 'astro:assets';
-const building = 'https://example.com/building.jpg';
+// <Original File Frontmatter>
+import { Picture } from "astro:assets";
+const building16 = "https://example.com/building16.jpg";
+const angleArrow = "https://example.com/angle-arrow.svg";
 ---
+
 <Picture
-  src={imageSrc}
-  class="cs-picture"
-  alt="building"
+  class="<pre-existing img class, if present>"
+  src={building16}
+  formats={["webp"]}
+  alt="<original alt text>"
+  pictureAttributes={{ class: "<pre-existing picture class, if present>" }}
+  width={1800}
+  height={860}
 />
+
+<Image class="<pre-existing class name, if present>" src={angleArrow} alt="<original alt text>" width={24} height={24} />
 ```
 
-# Images
-
-Replace HTML `img` tags with `Image` from `astro:assets`. Remove static heights and widths.
-
-Extract the src string from remote URLs into variables in the frontmatter, and use these variables in the `<Image/>` component. Extend the existing frontmatter if present.
+**Tip:**  
+Make sure to import `Picture` and `Image` from `astro:assets` at the top of your file.
