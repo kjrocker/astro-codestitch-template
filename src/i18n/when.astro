@@ -1,0 +1,12 @@
+---
+import type { Locales } from "./types";
+import { defaultLang } from ".";
+
+export interface Props {
+  lang: Locales;
+}
+
+const locale = Astro.currentLocale ?? defaultLang;
+---
+
+{Astro.props.lang === locale ? <slot /> : null}

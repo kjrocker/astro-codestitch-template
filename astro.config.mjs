@@ -10,4 +10,8 @@ export default defineConfig({
     domains: ["/csimg.nyc3.cdn.digitaloceanspaces.com"],
     experimentalLayout: "constrained",
   },
+  i18n: {
+    locales: ["en", "nl"],
+    defaultLocale: "en",
+  },
 });

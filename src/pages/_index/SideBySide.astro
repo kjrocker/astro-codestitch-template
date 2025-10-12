@@ -1,6 +1,15 @@
 ---
+import { Picture, Image } from "astro:assets";
+
 // Stitch: Side By Side
 // Link: https://codestitch.app/app/dashboard/stitches/2360
+
+const building16 =
+  "https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building16.jpg";
+const building25 =
+  "https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building25.jpg";
+const blackRight =
+  "https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/black-right.svg";
 ---
 
 <section id="why-2360">
@@ -15,45 +24,21 @@
     </div>
     <div class="cs-flex">
       <div class="cs-image-group">
-        <picture class="cs-picture cs-picture1">
-          <source
-            media="(max-width: 600px)"
-            srcset="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building16.jpg"
-          />
-
-          <source
-            media="(min-width: 601px)"
-            srcset="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building16.jpg"
-          />
-          <img
-            loading="lazy"
-            decoding="async"
-            src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building16.jpg"
-            alt="nice house"
-            width="517"
-            height="650"
-          />
-        </picture>
+        <Picture
+          src={building16}
+          pictureAttributes={{ class: "cs-picture cs-picture1" }}
+          alt="nice house"
+          width={517}
+          height={650}
+        />
         <div class="cs-wrapper">
-          <picture class="cs-picture cs-picture2">
-            <source
-              media="(max-width: 600px)"
-              srcset="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building25.jpg"
-            />
-
-            <source
-              media="(min-width: 601px)"
-              srcset="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building25.jpg"
-            />
-            <img
-              loading="lazy"
-              decoding="async"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/MISC/building25.jpg"
-              alt="nice house"
-              width="517"
-              height="650"
-            />
-          </picture>
+          <Picture
+            src={building25}
+            pictureAttributes={{ class: "cs-picture cs-picture2" }}
+            alt="nice house"
+            width={517}
+            height={650}
+          />
           <h2 class="cs-title">Why Choose ArchiStitch</h2>
         </div>
       </div>
@@ -61,12 +46,12 @@
         <li class="cs-item">
           <h3 class="cs-h3">
             30+ years in the industry
-            <img
-              class="cs-icon"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/black-right.svg"
+            <Image
+              src={blackRight}
+              class={"cs-icon"}
               alt="icon"
-              width="24"
-              height="24"
+              width={24}
+              height={24}
             />
           </h3>
           <p class="cs-item-text">
@@ -78,12 +63,12 @@
         <li class="cs-item">
           <h3 class="cs-h3">
             Professional post-production
-            <img
-              class="cs-icon"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/black-right.svg"
+            <Image
+              src={blackRight}
+              class={"cs-icon"}
               alt="icon"
-              width="24"
-              height="24"
+              width={24}
+              height={24}
             />
           </h3>
           <p class="cs-item-text">
@@ -95,12 +80,12 @@
         <li class="cs-item">
           <h3 class="cs-h3">
             Multi-city service coverage
-            <img
-              class="cs-icon"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/black-right.svg"
+            <Image
+              src={blackRight}
+              class={"cs-icon"}
               alt="icon"
-              width="24"
-              height="24"
+              width={24}
+              height={24}
             />
           </h3>
           <p class="cs-item-text">
@@ -112,12 +97,12 @@
         <li class="cs-item">
           <h3 class="cs-h3">
             Extensive online portfolio
-            <img
-              class="cs-icon"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/black-right.svg"
+            <Image
+              src={blackRight}
+              class={"cs-icon"}
               alt="icon"
-              width="24"
-              height="24"
+              width={24}
+              height={24}
             />
           </h3>
           <p class="cs-item-text">

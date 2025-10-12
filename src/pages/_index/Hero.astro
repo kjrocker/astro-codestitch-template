@@ -2,6 +2,9 @@
 // Stitch: Landing + Services
 // Link: https://codestitch.app/app/dashboard/stitches/2349
 import { Picture, Image } from "astro:assets";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 
 // Remote image variables
 const building28 =
@@ -19,15 +22,10 @@ const arch10 =
 <section id="hero-2349">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Plan for secure future</span>
-      <h2 class="cs-title">Guiding Your Path to a Modern Architecture</h2>
-      <p class="cs-text">
-        At ArchiStitch, we seamlessly blend innovative design with
-        functionality, creating spaces that inspire, elevate, and endure. From
-        visionary concepts to flawless execution, we craft architectural
-        masterpieces tailored to your lifestyle.
-      </p>
-      <a href="" class="cs-button-solid">Book A Call</a>
+      <span class="cs-topper">{t("home.hero.topper")}</span>
+      <h2 class="cs-title">{t("home.hero.header")}</h2>
+      <p class="cs-text">{t("home.hero.content")}</p>
+      <a href="" class="cs-button-solid">{t("home.hero.cta")}</a>
     </div>
   </div>
   <ul class="cs-stats">
