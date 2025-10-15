@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "astro-html-helper: current file",
+      "type": "shell",
+      "command": "npx",
+      "args": [
+        "astro-html-helper",
+        "-f",
+        "${file}",
+        "--image-dir",
+        "src/assets/images"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
