@@ -4,6 +4,6 @@
 stitchy json $1 -o src/pages
 
 # Apply custom HTML -> Astro Parser, downloading remote images
-npx astro-html-helper -d src/pages --image-dir src/assets/images
+# node ../astro-html-helper/dist/cli.js -d src/pages --image-dir src/assets/images
 
 pnpm exec prettier src/pages --write
