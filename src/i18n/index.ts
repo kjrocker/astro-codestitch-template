@@ -1,4 +1,4 @@
-import type { ui } from "./content";
+import { ui } from "./content";
 import When from "./when.astro";
 export { When };
 
