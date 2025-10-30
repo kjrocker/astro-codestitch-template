@@ -1,8 +1,9 @@
 {
-  "outputStyle": "default",
   "permissions": {
     "allow": [
-      "Bash(pnpm build:*)"
+      "Bash(pnpm build:*)",
+      "WebFetch(domain:github.com)"
     ]
-  }
+  },
+  "outputStyle": "default"
 }
