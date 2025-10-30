@@ -20,8 +20,10 @@ The Docker container provides:
 ## Quick Start
 
 ```bash
-# Set your API key (required)
+# Set required environment variables
 export ANTHROPIC_API_KEY=your_api_key_here
+export USER_ID=$(id -u)
+export GROUP_ID=$(id -g)
 
 # Start bash shell in container, then run claude
 docker compose run --rm claude
@@ -30,6 +32,8 @@ docker compose run --rm claude
 # Or run Claude directly
 docker compose run --rm claude claude
 ```
+
+**Note**: The `USER_ID` and `GROUP_ID` variables ensure files created in the container have the correct ownership on your host system.
 
 Once inside the container, you can run any command with dangerous mode enabled:
 - `claude` - Start Claude Code
@@ -66,13 +70,17 @@ ANTHROPIC_API_KEY=your_api_key_here
 ## Typical Workflow
 
 ```bash
-# 1. Run Claude in the container (dangerous mode)
+# 1. Set environment variables
 export ANTHROPIC_API_KEY=your_key
+export USER_ID=$(id -u)
+export GROUP_ID=$(id -g)
+
+# 2. Run Claude in the container (dangerous mode)
 docker compose run --rm claude claude
 
-# 2. Let Claude make changes (changes persist to your local filesystem)
+# 3. Let Claude make changes (changes persist to your local filesystem with correct permissions)
 
-# 3. Exit container and test changes locally
+# 4. Exit container and test changes locally
 # (Ctrl+D or type exit)
 pnpm dev
 ```
@@ -101,9 +109,22 @@ docker compose run --rm claude
 ```
 
 ### File permission issues
+The container is configured to run as your user automatically via `USER_ID` and `GROUP_ID` environment variables. If you're still experiencing permission issues:
+
 ```bash
-# Run as your user instead of root
-docker compose run --rm --user $(id -u):$(id -g) claude bash
+# Verify the environment variables are set
+echo $USER_ID $GROUP_ID
+
+# They should match your user ID
+id -u  # Should match USER_ID
+id -g  # Should match GROUP_ID
+
+# If not set, export them
+export USER_ID=$(id -u)
+export GROUP_ID=$(id -g)
+
+# Rebuild the container to apply the correct permissions
+docker compose build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g)
 ```
 
 ### Port 4321 conflict

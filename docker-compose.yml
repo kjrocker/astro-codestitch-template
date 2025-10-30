@@ -6,19 +6,25 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - USER_ID=${USER_ID:-1000}
+        - GROUP_ID=${GROUP_ID:-1000}
     container_name: former-fusion-claude
+    # Run as host user to avoid permission issues
+    user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
     volumes:
       # Mount source code for full access
       - .:/app
       # Use named volume for node_modules to avoid conflicts
       - node_modules:/app/node_modules
       # Persist Claude config and settings
-      - ~/.claude:/root/.claude
+      - ~/.claude:/home/user/.claude
     environment:
       # Enable dangerous mode for unrestricted operations
       - CLAUDE_DANGEROUS_MODE=true
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - NODE_ENV=development
+      - HOME=/home/user
     # Default to bash shell - run `claude` command inside
     command: /bin/bash
     stdin_open: true

@@ -1,4 +1,4 @@
-import { ui } from "./content";
+import ui from "./content.json";
 import When from "./when.astro";
 export { When };
 
@@ -20,7 +20,6 @@ export interface TranslationFunction<Lang extends Locales = "en"> {
 export const useTranslations = <Lang extends Locales>(
   lang: Lang = defaultLang as Lang,
 ): TranslationFunction<Lang> => {
-  // @ts-expect-error Doing the internal types is annoying, so I don't.
   const t = (key: Keys) => ui[lang][key] ?? ui[defaultLang][key];
   t.map = (map: Record<Lang, string>) => map[lang];
   return t as TranslationFunction<Lang>;
