@@ -1,0 +1,4 @@
+- There's a separate step for "take navigation/footer out, put it in the layout, and then apply the layout to everything"
+- The navigation needs to be synced to the actual pages available
+- Translation/extraction didn't extract from all pages/files
+- Translation didn't use the CLI

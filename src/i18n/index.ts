@@ -2,7 +2,7 @@ import ui from "./content.json";
 import When from "./when.astro";
 export { When };
 
-export type Locales = "en" | "nl";
+export type Locales = "en" | "nl" | "fr" | "de";
 export const defaultLang: Locales = "en";
 
 type Keys = keyof (typeof ui)[typeof defaultLang];
@@ -18,9 +18,9 @@ export interface TranslationFunction<Lang extends Locales = "en"> {
  * t.map({ en: "english", nl: "dutch" }) for short phrases
  */
 export const useTranslations = <Lang extends Locales>(
-  lang: Lang = defaultLang as Lang,
+  lang: string = defaultLang as Lang,
 ): TranslationFunction<Lang> => {
-  const t = (key: Keys) => ui[lang][key] ?? ui[defaultLang][key];
-  t.map = (map: Record<Lang, string>) => map[lang];
+  const t = (key: Keys) => ui[lang as Lang][key] ?? ui[defaultLang][key];
+  t.map = (map: Record<Lang, string>) => map[lang as Lang];
   return t as TranslationFunction<Lang>;
 };

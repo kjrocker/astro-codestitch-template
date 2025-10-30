@@ -1,27 +1,28 @@
 ---
 import { Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Left Aligned
 // Link: https://codestitch.app/app/dashboard/stitches/997
 
 import landing from "../../assets/images/landing.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="hero-997">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Stitch Restaurant</span>
+      <span class="cs-topper">{t("home.hero.topper")}</span>
       <h1 class="cs-title">
-        <span class="cs-color">#1</span> Breakfast Restaurant in Oak Harbor
+        {t("home.hero.title")}
       </h1>
       <p class="cs-text">
-        Stitch Restaurant serves the best quality food templates for web
-        developers in the world. Our attention to detail and quality is second
-        to none and the customer service to match!
+        {t("home.hero.description")}
       </p>
       <div class="cs-button-box">
-        <a href="" class="cs-button-solid">Explore More</a>
-        <a href="" class="cs-button-transparent">Learn More</a>
+        <a href="" class="cs-button-solid">{t("home.hero.explore")}</a>
+        <a href="" class="cs-button-transparent">{t("home.hero.learn")}</a>
       </div>
     </div>
   </div>

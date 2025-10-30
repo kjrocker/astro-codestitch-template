@@ -1,17 +1,20 @@
 ---
-import { Picture, Image } from "astro:assets";
-
 // Stitch: 4 Card
 // Link: https://codestitch.app/app/dashboard/stitches/1032
+
+import { Image, Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 import Ornament from "../../assets/images/Ornament.svg";
 import cafe1 from "../../assets/images/cafe1.jpg";
 import cafe2 from "../../assets/images/cafe2.jpg";
-import decal from "../../assets/images/decal.svg";
 import cafe3 from "../../assets/images/cafe3.jpg";
 import cafe4 from "../../assets/images/cafe4.jpg";
 import cafe5 from "../../assets/images/cafe5.jpg";
 import cafe6 from "../../assets/images/cafe6.jpg";
+import decal from "../../assets/images/decal.svg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="services-1032">
@@ -25,11 +28,9 @@ import cafe6 from "../../assets/images/cafe6.jpg";
         width={456}
         height={31}
       />
-      <h2 class="cs-title">Best Menu Selection</h2>
+      <h2 class="cs-title">{t("home.services.title")}</h2>
       <p class="cs-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco.
+        {t("home.services.description")}
       </p>
     </div>
     <div class="cs-card-group">
@@ -57,11 +58,11 @@ import cafe6 from "../../assets/images/cafe6.jpg";
           height={32}
         />
         <h3 class="cs-h3">
-          <span class="cs-color">All Day</span>
-          Breakfast
+          <span class="cs-color">{t("home.services.breakfast.subtitle")}</span>
+          {t("home.services.breakfast.title")}
         </h3>
-        <p class="cs-card-text">Lorem ipsum dolor sit amet.</p>
-        <a href="" class="cs-link">Order Now</a>
+        <p class="cs-card-text">{t("home.services.breakfast.description")}</p>
+        <a href="" class="cs-link">{t("home.services.order")}</a>
       </div>
       <Picture
         src={cafe3}
@@ -94,11 +95,11 @@ import cafe6 from "../../assets/images/cafe6.jpg";
           height={32}
         />
         <h3 class="cs-h3">
-          <span class="cs-color">Seared Steak</span>
-          Dinner
+          <span class="cs-color">{t("home.services.dinner.subtitle")}</span>
+          {t("home.services.dinner.title")}
         </h3>
-        <p class="cs-card-text">Lorem ipsum dolor sit amet.</p>
-        <a href="" class="cs-link">Order Now</a>
+        <p class="cs-card-text">{t("home.services.dinner.description")}</p>
+        <a href="" class="cs-link">{t("home.services.order")}</a>
       </div>
       <Picture
         src={cafe6}

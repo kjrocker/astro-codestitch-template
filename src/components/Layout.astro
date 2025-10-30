@@ -1,0 +1,63 @@
+---
+import { useTranslations } from "../i18n/index";
+import config from "../config/site.json";
+import Footer from "./footer/TwoColumn.astro";
+import "../styles/global.css";
+import Navigation from "./navigation/TransparentBackground.astro";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{t("site.title")}</title>
+  </head>
+  <body>
+    <Navigation
+      navigation={[
+        { label: t("nav.home"), href: "/" },
+        { label: t("nav.about"), href: "/about" },
+        { label: t("nav.menu"), href: "/menu" },
+        { label: t("nav.contact"), href: "/contact" },
+      ]}
+      button={{
+        label: t("nav.reservation"),
+        href: "/reservations",
+      }}
+    />
+    <slot />
+    <Footer
+      navigation={[
+        { label: t("footer.nav.home"), href: "/" },
+        { label: t("footer.nav.about"), href: "/about" },
+        { label: t("footer.nav.services"), href: "/menu" },
+      ]}
+      siteConfig={{
+        contactHeader: t("footer.contact.header"),
+        address: t("footer.contact.address"),
+        email: config.email,
+        hoursHeader: t("footer.hours.header"),
+        hoursDays: t("footer.hours.days"),
+        hoursTime: t("footer.hours.time"),
+      }}
+      copyright={{
+        text: t("footer.copyright"),
+        companyName: config.company,
+      }}
+    />
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

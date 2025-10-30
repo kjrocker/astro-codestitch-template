@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import type { NavigationItem } from "../navigation/types";
 
 // Stitch: 2 Column
 // Link: https://codestitch.app/app/dashboard/stitches/1862
@@ -9,13 +10,45 @@ import greyFacebook from "../../assets/images/grey-facebook.svg";
 import greyLinkedin from "../../assets/images/grey-linkedin.svg";
 import instagramDermFooter from "../../assets/images/instagram-derm-footer.svg";
 import greyTiktok from "../../assets/images/grey-tiktok.svg";
+
+interface SocialLinks {
+  facebook?: string;
+  linkedin?: string;
+  instagram?: string;
+  tiktok?: string;
+}
+
+interface SiteConfig {
+  address: string;
+  email: string;
+  hoursHeader: string;
+  hoursDays: string;
+  hoursTime: string;
+  contactHeader: string;
+}
+
+interface CopyrightInfo {
+  text: string;
+  companyName: string;
+  companyUrl?: string;
+}
+
+interface Props {
+  socialLinks?: SocialLinks;
+  navigation: NavigationItem[];
+  siteConfig: SiteConfig;
+  copyright: CopyrightInfo;
+  homeHref?: string;
+}
+
+const { socialLinks, navigation, siteConfig, copyright, homeHref = "/" } = Astro.props;
 ---
 
 <footer id="cs-footer-1862">
   <div class="cs-container">
     <div class="cs-top">
       <div class="cs-flex">
-        <a href="" class="cs-logo">
+        <a href={homeHref} class="cs-logo">
           <Image
             src={dermatologyLogo}
             alt="logo"
@@ -24,127 +57,130 @@ import greyTiktok from "../../assets/images/grey-tiktok.svg";
             height={49}
           />
         </a>
-        <ul class="cs-social">
-          <li class="cs-social-li">
-            <a
-              href=""
-              class="cs-social-link"
-              rel="noopener"
-              target="_blank"
-              aria-label=""
-            >
-              <Image
-                src={greyFacebook}
-                class={"cs-social-icon cs-default"}
-                alt="icon"
-                width={24}
-                height={24}
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-          <li class="cs-social-li">
-            <a
-              href=""
-              class="cs-social-link"
-              rel="noopener"
-              target="_blank"
-              aria-label=""
-            >
-              <Image
-                src={greyLinkedin}
-                class={"cs-social-icon cs-default"}
-                alt="icon"
-                width={24}
-                height={24}
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-          <li class="cs-social-li">
-            <a
-              href=""
-              class="cs-social-link"
-              rel="noopener"
-              target="_blank"
-              aria-label=""
-            >
-              <Image
-                src={instagramDermFooter}
-                class={"cs-social-icon cs-default"}
-                alt="icon"
-                width={24}
-                height={24}
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-          <li class="cs-social-li">
-            <a
-              href=""
-              class="cs-social-link"
-              rel="noopener"
-              target="_blank"
-              aria-label=""
-            >
-              <Image
-                src={greyTiktok}
-                class={"cs-social-icon cs-default"}
-                alt="icon"
-                width={24}
-                height={24}
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-        </ul>
+        {socialLinks && (
+          <ul class="cs-social">
+            {socialLinks.facebook && (
+              <li class="cs-social-li">
+                <a
+                  href={socialLinks.facebook}
+                  class="cs-social-link"
+                  rel="noopener"
+                  target="_blank"
+                  aria-label="Facebook"
+                >
+                  <Image
+                    src={greyFacebook}
+                    class={"cs-social-icon cs-default"}
+                    alt="icon"
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            )}
+            {socialLinks.linkedin && (
+              <li class="cs-social-li">
+                <a
+                  href={socialLinks.linkedin}
+                  class="cs-social-link"
+                  rel="noopener"
+                  target="_blank"
+                  aria-label="LinkedIn"
+                >
+                  <Image
+                    src={greyLinkedin}
+                    class={"cs-social-icon cs-default"}
+                    alt="icon"
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            )}
+            {socialLinks.instagram && (
+              <li class="cs-social-li">
+                <a
+                  href={socialLinks.instagram}
+                  class="cs-social-link"
+                  rel="noopener"
+                  target="_blank"
+                  aria-label="Instagram"
+                >
+                  <Image
+                    src={instagramDermFooter}
+                    class={"cs-social-icon cs-default"}
+                    alt="icon"
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            )}
+            {socialLinks.tiktok && (
+              <li class="cs-social-li">
+                <a
+                  href={socialLinks.tiktok}
+                  class="cs-social-link"
+                  rel="noopener"
+                  target="_blank"
+                  aria-label="TikTok"
+                >
+                  <Image
+                    src={greyTiktok}
+                    class={"cs-social-icon cs-default"}
+                    alt="icon"
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            )}
+          </ul>
+        )}
       </div>
       <ul class="cs-ul cs-contact-ul">
         <li class="cs-li">
-          <span class="cs-header">Contact Info</span>
+          <span class="cs-header">{siteConfig.contactHeader}</span>
         </li>
         <li class="cs-li">
           <a href="" class="cs-link" target="_blank" rel="noopener">
-            4321 Birch Street, Ste 140, Newport Beach, CA 92660
+            {siteConfig.address}
           </a>
         </li>
         <li class="cs-li">
-          <a href="mailto:info@example.com" class="cs-link">
-            info@stitchskin.com
+          <a href={`mailto:${siteConfig.email}`} class="cs-link">
+            {siteConfig.email}
           </a>
         </li>
       </ul>
       <ul class="cs-ul">
         <li class="cs-li">
-          <span class="cs-header">Office Hours</span>
+          <span class="cs-header">{siteConfig.hoursHeader}</span>
         </li>
-        <li class="cs-li">Monday to Friday</li>
-        <li class="cs-li">9am - 5pm</li>
+        <li class="cs-li">{siteConfig.hoursDays}</li>
+        <li class="cs-li">{siteConfig.hoursTime}</li>
       </ul>
     </div>
 
     <div class="cs-bottom">
       <ul class="cs-nav">
-        <li class="cs-nav-li">
-          <a href="" class="cs-nav-link">Home</a>
-        </li>
-        <li class="cs-nav-li">
-          <a href="" class="cs-nav-link">About</a>
-        </li>
-        <li class="cs-nav-li">
-          <a href="" class="cs-nav-link">Services</a>
-        </li>
-        <li class="cs-nav-li">
-          <a href="" class="cs-nav-link">Classes</a>
-        </li>
-        <li class="cs-nav-li">
-          <a href="" class="cs-nav-link">Blog</a>
-        </li>
+        {navigation.map((item) => (
+          <li class="cs-nav-li">
+            <a href={item.href} class="cs-nav-link">{item.label}</a>
+          </li>
+        ))}
       </ul>
       <span class="cs-copyright">
-        © Copyright 2024 - <a href="" class="cs-copyright-link"
-          >Stitch Skin Dermatology & Aesthetics</a
-        >
+        {copyright.text}
+        {copyright.companyUrl ? (
+          <a href={copyright.companyUrl} class="cs-copyright-link">{copyright.companyName}</a>
+        ) : (
+          <span class="cs-copyright-link">{copyright.companyName}</span>
+        )}
       </span>
     </div>
   </div>
