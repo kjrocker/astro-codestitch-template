@@ -2,6 +2,8 @@
 
 You are tasked with extracting hardcoded text from Astro components and replacing it with translation keys.
 
+This command works **interactively**, processing one page at a time to avoid being overwhelmed.
+
 ## Translation System Overview
 
 This project uses a simple i18n system located in `src/i18n/`:
@@ -9,30 +11,67 @@ This project uses a simple i18n system located in `src/i18n/`:
 - `index.ts` - Provides `useTranslations()` function
 - Translation keys follow pattern like `"home.header.title"` (semantic naming based on page/section)
 
-## File Detection
+## File Detection and Grouping
 
-**IMPORTANT:** You must use terminal commands to find ALL Astro files. Use this exact command:
+**Step 1:** Use terminal commands to find ALL Astro files and group by page:
 
 ```bash
-find src/pages/_* -name "*.astro" -type f
+find src/pages/_* -name "*.astro" -type f | sort
 ```
 
-This finds all `.astro` files inside directories prefixed with `_` under `src/pages/` (like `_index/`, `_about/`, `_menu/`, etc.).
+**Step 2:** Group files by their parent directory (page):
+- Files in `src/pages/_index/` → `home` page
+- Files in `src/pages/_about/` → `about` page
+- Files in `src/pages/_menu/` → `menu` page
+- etc.
 
-## Extraction Workflow
+**Step 3:** Process pages one at a time (see workflow below).
 
-For EACH file found by the command above:
+## Interactive Extraction Workflow
 
-### 1. Identify hardcoded text
+Process ONE PAGE at a time. For each page:
 
-Read the file and look for:
-- Text inside HTML tags that isn't already using `t()` or `t.map()`
-- Hardcoded strings in attributes like `alt`, `title`, `placeholder`
-- Ignore: URLs, class names, technical identifiers, numbers
+### 1. Present the page to the user
 
-### 2. Generate semantic translation keys
+For the current page (e.g., `_index`):
 
-For each hardcoded text string:
+a) List all component files found:
+```
+Page: home (_index)
+Components:
+  - RightAligned.astro
+  - LeftAligned_2.astro
+  - Contained.astro
+  - Dropdown.astro
+  - LeftAligned.astro
+  - A4Card.astro
+  - A2Column.astro
+```
+
+b) **Ask the user to provide semantic section names** for the components on this page.
+
+Example prompt:
+```
+I found 7 components for the home page. Please provide descriptive section names for the translation keys.
+For example, if LeftAligned.astro contains the hero section, you might name it "hero".
+
+Current components:
+- RightAligned.astro → [section name]?
+- LeftAligned_2.astro → [section name]?
+- Contained.astro → [section name]?
+- Dropdown.astro → [section name]?
+- LeftAligned.astro → [section name]?
+- A4Card.astro → [section name]?
+- A2Column.astro → [section name]?
+
+Please provide names as a simple mapping (e.g., "RightAligned → features, LeftAligned_2 → testimonials, ...")
+```
+
+c) **Wait for user response** with the section name mappings.
+
+### 2. Process all files for this page
+
+Once you have the section names from the user:
 
 a) **Determine the semantic page name:**
    - `_index` → `home`
@@ -41,16 +80,21 @@ a) **Determine the semantic page name:**
    - `_reservations` → `reservations`
    - `_contact` → `contact`
 
-b) **Create the key pattern:**
-   - Start with page name: `home.*`, `about.*`, etc.
-   - Add component/section context from the file content (e.g., `hero`, `services`, `aboutUs`, `whyChooseUs`)
-   - Add semantic descriptor: `title`, `description`, `heading`, `text`, `buttonText`, etc.
-   - Example: `home.hero.title`, `about.services.description`
+b) For each component file in this page:
+   - Read the file and identify hardcoded text:
+     - Text inside HTML tags that isn't already using `t()` or `t.map()`
+     - Hardcoded strings in attributes like `alt`, `title`, `placeholder`
+     - Ignore: URLs, class names, technical identifiers, numbers
 
-c) **Keep existing naming convention:**
-   - Use camelCase for middle sections
+c) **Create translation keys** using the pattern:
+   - `{pageName}.{userProvidedSectionName}.{descriptor}`
+   - Example: User says `LeftAligned.astro → hero`, you create `home.hero.title`, `home.hero.description`, etc.
+   - Descriptors: `title`, `description`, `heading`, `subheading`, `text`, `buttonText`, `imageAlt`, etc.
+
+d) **Keep naming conventions:**
+   - Use camelCase for section names
    - Use dot notation to separate levels
-   - Make keys descriptive but concise
+   - Make descriptors clear and concise
 
 ### 3. Update content.json
 
@@ -70,9 +114,9 @@ Add ONLY to the first language section (the source language) in `content.json`:
 
 Do NOT add to other language sections yet - that's handled by the `/translate-keys` command.
 
-### 4. Update the Astro file
+### 4. Update the Astro files
 
-Replace hardcoded text with translation keys:
+For each file in the current page:
 
 a) **Add imports** (if not already present):
 ```astro
@@ -84,20 +128,30 @@ const t = useTranslations(Astro.currentLocale);
 
 b) **Replace text** with `{t("key.name")}`
 
-### 5. Process ALL files
+### 5. Move to next page
 
-Repeat steps 1-4 for EVERY file returned by the find command.
+After completing extraction for one page:
+- Report how many keys were added for that page
+- Show which files were updated
+- Ask if the user wants to continue to the next page
+- If yes, repeat from step 1 with the next page
+- If no, stop and let the user run the command again later
+
+**IMPORTANT:** Only process one page at a time. This keeps the task manageable and ensures quality section naming.
 
 ## Important Notes
 
 - Use the `find` command to get the complete file list
-- Process ALL files found
-- Use semantic key names based on page context and file name
+- Group by page before starting
+- Always ask for section names before processing a page
+- Process all components for a page together (not one at a time)
 - Only translate user-facing text, not technical content
 - Preserve HTML structure and Astro expressions
 - After updating `content.json`, the user will run `/translate-keys` to fill in other languages
 
 ## Example Transformation
+
+**User provides mapping:** `LeftAligned.astro → hero`
 
 **File:** `src/pages/_index/LeftAligned.astro`
 
@@ -116,8 +170,8 @@ import { useTranslations } from "@i18n";
 const t = useTranslations(Astro.currentLocale);
 ---
 <section>
-  <h1>{t("home.leftAligned.title")}</h1>
-  <p>{t("home.leftAligned.description")}</p>
+  <h1>{t("home.hero.title")}</h1>
+  <p>{t("home.hero.description")}</p>
 </section>
 ```
 
@@ -125,17 +179,27 @@ const t = useTranslations(Astro.currentLocale);
 ```json
 {
   "en": {
-    "home.leftAligned.title": "Welcome to Our Restaurant",
-    "home.leftAligned.description": "Serving delicious food since 1995"
+    "home.hero.title": "Welcome to Our Restaurant",
+    "home.hero.description": "Serving delicious food since 1995"
   },
   "nl": {}
 }
 ```
 
-## Execution
+## Execution Flow
 
-1. Run `find src/pages/_* -name "*.astro" -type f` to get ALL files
-2. For each file, extract hardcoded text and create translation keys
-3. Update `content.json` with source language text only
-4. Update each Astro file to use `t()` function
-5. Report which files were processed and how many keys were added
+1. Run `find src/pages/_* -name "*.astro" -type f | sort` to get all files
+2. Group files by page directory
+3. Start with the first page (or ask user which page to start with)
+4. Show component list and ask user for section names
+5. Wait for user response
+6. Extract keys from all components in that page using the provided names
+7. Update `content.json` and Astro files
+8. Report results and ask about next page
+9. Repeat for each page until done or user stops
+
+This interactive approach ensures:
+- Better, more meaningful section names
+- Manageable chunks of work
+- User control over the process
+- Less overwhelming for both you and the user

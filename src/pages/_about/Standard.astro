@@ -1,5 +1,6 @@
 ---
 import { Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Standard
 // Link: https://codestitch.app/app/dashboard/stitches/1015
@@ -10,19 +11,19 @@ import food4 from "../../assets/images/food4.jpg";
 import food5 from "../../assets/images/food5.jpg";
 import food6 from "../../assets/images/food6.jpg";
 import food7 from "../../assets/images/food7.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="sbs-1015">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Our Food</span>
-      <h2 class="cs-title">Tasteful.<br /> Satisfying.<br /> Luxury.</h2>
+      <span class="cs-topper">{t("about.introduction.topper")}</span>
+      <h2 class="cs-title" set:html={t("about.introduction.title")} />
       <p class="cs-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco.
+        {t("about.introduction.description")}
       </p>
-      <a href="" class="cs-button-solid">Reserve Your Table</a>
+      <a href="" class="cs-button-solid">{t("about.introduction.button")}</a>
     </div>
     <Picture
       src={food8}

@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
+import site from "../../config/site.json";
 
 // Stitch: Contact Forms
 // Link: https://codestitch.app/app/dashboard/stitches/568
@@ -8,87 +10,90 @@ import facebook4 from "../../assets/images/facebook4.svg";
 import instagram4 from "../../assets/images/instagram4.svg";
 import twitter4 from "../../assets/images/twitter4.svg";
 import whatsapp from "../../assets/images/whatsapp.svg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="contact-568">
   <div class="cs-container">
     <div class="cs-left">
       <div class="cs-content">
-        <span class="cs-topper">Contact Us</span>
-        <h2 class="cs-title">Get In Touch</h2>
+        <span class="cs-topper">{t("contact.form.topper")}</span>
+        <h2 class="cs-title">{t("contact.form.title")}</h2>
         <p class="cs-text">
-          Pellentesque sit amet porttitor eget dolor morbi non arcu. Vitae justo
-          eget magna fermentum iaculis eu non
+          {t("contact.form.description")}
         </p>
       </div>
 
       <form class="cs-form" id="cs-form-568" name="Contact Form" method="post">
         <label class="cs-label">
-          Name
+          {t("common.name")}
           <input
             class="cs-input"
             required
             type="text"
             id="name-568"
             name="name"
-            placeholder="Name"
+            placeholder={t("common.name")}
           />
         </label>
         <label class="cs-label">
-          Phone
+          {t("common.phone")}
           <input
             class="cs-input"
             required
             type="text"
             id="phone-568"
             name="phone"
-            placeholder="Phone"
+            placeholder={t("common.phone")}
           />
         </label>
         <label class="cs-label">
-          Email
+          {t("common.email")}
           <input
             class="cs-input"
             required
             type="text"
             id="email-568"
             name="email"
-            placeholder="Email"
+            placeholder={t("common.email")}
           />
         </label>
         <label class="cs-label">
-          How did you hear about us?
+          {t("contact.form.labelHear")}
           <input
             class="cs-input"
             required
             type="text"
             id="hear-568"
             name="heat"
-            placeholder="How did you hear about us?"
+            placeholder={t("contact.form.placeholderHear")}
           />
         </label>
         <label class="cs-label cs-message">
-          Message
+          {t("contact.form.labelMessage")}
           <textarea
             class="cs-input cs-textarea"
             required
             name="Message"
             id="message-568"
-            placeholder="Write message..."></textarea>
+            placeholder={t("contact.form.placeholderMessage")}></textarea>
         </label>
-        <button class="cs-submit" type="submit">Send Message</button>
+        <button class="cs-submit" type="submit"
+          >{t("contact.form.submit")}</button
+        >
       </form>
     </div>
     <div class="cs-right">
-      <span class="cs-header">Address</span>
-      <a href="" class="cs-link">123 Fake Mill Creek<br /> Bark, USA 98082</a>
+      <span class="cs-header">{t("common.address")}</span>
+      <a href="" class="cs-link" set:html={site.addressHTML} />
 
-      <span class="cs-header">Email</span>
-      <a href="" class="cs-link">info@email.com</a>
+      <span class="cs-header">{t("common.email")}</span>
+      <a href=`mailTo:${site.email}` class="cs-link">{t("common.email")}</a>
 
-      <span class="cs-header">Phone</span>
-      <a href="tel:555-689-9566" class="cs-link cs-phone"
-        >1 - 555 - 689 - 9566</a
+      <span class="cs-header">{t("common.phone")}</span>
+      <a href=`tel:${site.phone}` class="cs-link cs-phone"
+        >{t("common.phone")}</a
       >
 
       <ul class="cs-social">

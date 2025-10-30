@@ -1,10 +1,13 @@
 ---
 import { Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Menu's
 // Link: https://codestitch.app/app/dashboard/stitches/1038
 
 import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <div id="cs-menu-group-1038">
@@ -19,42 +22,42 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
         height={36}
         aria-hidden="true"
       />
-      <h2 class="cs-title">Our Menu</h2>
+      <h2 class="cs-title">{t("menu.title")}</h2>
       <div class="cs-button-group">
         <button
           class="cs-button cs-active"
           data-filter="one"
           onclick="window.location.href='#cs-menu-group';"
         >
-          Breakfast
+          {t("menu.breakfast")}
         </button>
         <button
           class="cs-button"
           data-filter="two"
           onclick="window.location.href='#cs-menu-group';"
         >
-          Lunch
+          {t("menu.lunch")}
         </button>
         <button
           class="cs-button"
           data-filter="three"
           onclick="window.location.href='#cs-menu-group';"
         >
-          Dinner
+          {t("menu.dinner")}
         </button>
         <button
           class="cs-button"
           data-filter="four"
           onclick="window.location.href='#cs-menu-group';"
         >
-          Desserts
+          {t("menu.desserts")}
         </button>
         <button
           class="cs-button"
           data-filter="five"
           onclick="window.location.href='#cs-menu-group';"
         >
-          Appetizers
+          {t("menu.appetizers")}
         </button>
       </div>
     </div>
@@ -70,8 +73,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -80,8 +82,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -90,8 +91,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -102,8 +102,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -112,30 +111,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-            </div>
-            <div class="cs-menu-row">
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -146,8 +122,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -156,8 +131,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -168,8 +142,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -178,8 +151,27 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
+                </p>
+              </div>
+            </div>
+            <div class="cs-menu-row">
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
+                </p>
+              </div>
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -199,8 +191,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -209,8 +200,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -219,8 +209,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -231,8 +220,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -241,30 +229,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-            </div>
-            <div class="cs-menu-row">
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -275,8 +240,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -285,8 +249,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -297,8 +260,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -307,8 +269,27 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
+                </p>
+              </div>
+            </div>
+            <div class="cs-menu-row">
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
+                </p>
+              </div>
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -328,8 +309,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -338,8 +318,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -348,8 +327,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -360,8 +338,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -370,30 +347,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-            </div>
-            <div class="cs-menu-row">
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -404,8 +358,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -414,8 +367,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -426,8 +378,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -436,8 +387,27 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
+                </p>
+              </div>
+            </div>
+            <div class="cs-menu-row">
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
+                </p>
+              </div>
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -457,8 +427,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -467,8 +436,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -477,8 +445,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -489,8 +456,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -499,30 +465,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-            </div>
-            <div class="cs-menu-row">
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -533,8 +476,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -543,8 +485,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -555,8 +496,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -565,8 +505,27 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
+                </p>
+              </div>
+            </div>
+            <div class="cs-menu-row">
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
+                </p>
+              </div>
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -586,8 +545,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -596,8 +554,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -606,8 +563,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -618,8 +574,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -628,30 +583,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-            </div>
-            <div class="cs-menu-row">
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
-                </p>
-              </div>
-              <div class="cs-menu-item">
-                <h3 class="cs-h3">
-                  <span class="cs-name">Purple Corn Tostada</span>
-                  <span class="cs-price">$56</span>
-                </h3>
-                <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -662,8 +594,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -672,8 +603,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -684,8 +614,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
                 </p>
               </div>
               <div class="cs-menu-item">
@@ -694,8 +623,27 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
                   <span class="cs-price">$56</span>
                 </h3>
                 <p class="cs-menu-p">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor.
+                  {t("menu.item.description")}
+                </p>
+              </div>
+            </div>
+            <div class="cs-menu-row">
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
+                </p>
+              </div>
+              <div class="cs-menu-item">
+                <h3 class="cs-h3">
+                  <span class="cs-name">Purple Corn Tostada</span>
+                  <span class="cs-price">$56</span>
+                </h3>
+                <p class="cs-menu-p">
+                  {t("menu.item.description")}
                 </p>
               </div>
             </div>
@@ -703,7 +651,7 @@ import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
         </div>
       </section>
     </div>
-    <a href="" class="cs-button-solid">Reserve Your Table</a>
+    <a href="" class="cs-button-solid">{t("menu.button")}</a>
   </div>
 </div>
 

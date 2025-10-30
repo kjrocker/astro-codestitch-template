@@ -33,9 +33,9 @@ const t = useTranslations(Astro.currentLocale);
     <slot />
     <Footer
       navigation={[
-        { label: t("footer.nav.home"), href: "/" },
-        { label: t("footer.nav.about"), href: "/about" },
-        { label: t("footer.nav.services"), href: "/menu" },
+        { label: t("nav.home"), href: "/" },
+        { label: t("nav.about"), href: "/about" },
+        { label: t("nav.menu"), href: "/menu" },
       ]}
       siteConfig={{
         contactHeader: t("footer.contact.header"),

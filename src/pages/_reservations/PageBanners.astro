@@ -1,11 +1,14 @@
 ---
 import { Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Page Banners
 // Link: https://codestitch.app/app/dashboard/stitches/1004
 
 import Icons2FfancyDivider from "../../assets/images/Icons%2Ffancy-divider.svg";
 import Images2FMISC2Ftable from "../../assets/images/Images%2FMISC%2Ftable.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <div id="banner-1004">
@@ -19,10 +22,9 @@ import Images2FMISC2Ftable from "../../assets/images/Images%2FMISC%2Ftable.jpg";
       height={36}
       aria-hidden="true"
     />
-    <span class="cs-int-title">Our Complete Menu</span>
+    <span class="cs-int-title">{t("reservations.banner.title")}</span>
     <p class="cs-text">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua.
+      {t("reservations.banner.description")}
     </p>
   </div>
 

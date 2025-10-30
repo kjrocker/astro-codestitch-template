@@ -1,5 +1,6 @@
 ---
 import { Picture, Image } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: 3 Card
 // Link: https://codestitch.app/app/dashboard/stitches/1020
@@ -8,6 +9,8 @@ import Ornament from "../../assets/images/Ornament.svg";
 import chef1 from "../../assets/images/chef1.jpg";
 import chef2 from "../../assets/images/chef2.jpg";
 import chef3 from "../../assets/images/chef3.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="meet-us-1020">
@@ -21,11 +24,9 @@ import chef3 from "../../assets/images/chef3.jpg";
         width={456}
         height={31}
       />
-      <h2 class="cs-title">Meet Our Team</h2>
+      <h2 class="cs-title">{t("about.team.title")}</h2>
       <p class="cs-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco.
+        {t("about.team.description")}
       </p>
     </div>
     <ul class="cs-card-group">
@@ -39,8 +40,8 @@ import chef3 from "../../assets/images/chef3.jpg";
           height={335}
         />
         <div class="cs-info">
-          <span class="cs-name">Zaki Deanra</span>
-          <span class="cs-job">Head Chef</span>
+          <span class="cs-name">{t("about.team.member1.name")}</span>
+          <span class="cs-job">{t("about.team.member1.job")}</span>
         </div>
       </li>
       <li class="cs-item">
@@ -53,8 +54,8 @@ import chef3 from "../../assets/images/chef3.jpg";
           height={335}
         />
         <div class="cs-info">
-          <span class="cs-name">Zaki Deanra</span>
-          <span class="cs-job">Head Chef</span>
+          <span class="cs-name">{t("about.team.member2.name")}</span>
+          <span class="cs-job">{t("about.team.member2.job")}</span>
         </div>
       </li>
       <li class="cs-item">
@@ -67,8 +68,8 @@ import chef3 from "../../assets/images/chef3.jpg";
           height={335}
         />
         <div class="cs-info">
-          <span class="cs-name">Zaki Deanra</span>
-          <span class="cs-job">Head Chef</span>
+          <span class="cs-name">{t("about.team.member3.name")}</span>
+          <span class="cs-job">{t("about.team.member3.job")}</span>
         </div>
       </li>
     </ul>

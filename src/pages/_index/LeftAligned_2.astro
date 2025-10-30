@@ -1,5 +1,6 @@
 ---
 import { Picture, Image } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Left Aligned
 // Link: https://codestitch.app/app/dashboard/stitches/1033
@@ -9,13 +10,15 @@ import chefSmall from "../../assets/images/chef-small.jpg";
 import topRated from "../../assets/images/top-rated.svg";
 import steak from "../../assets/images/steak.jpg";
 import chef7 from "../../assets/images/chef7.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="hero-1033">
   <div class="cs-container">
     <div class="cs-content">
       <span class="cs-topper">
-        Welcome!
+        {t("home.values.welcome")}
         <Image
           src={ornament2}
           class={"cs-graphic"}
@@ -25,13 +28,11 @@ import chef7 from "../../assets/images/chef7.jpg";
           height={24}
         />
       </span>
-      <h2 class="cs-title">A Luxury Dining Experience</h2>
+      <h2 class="cs-title">{t("home.values.title")}</h2>
       <p class="cs-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam.
+        {t("home.values.description")}
       </p>
-      <a href="" class="cs-button-solid">Reserve Your Table</a>
+      <a href="" class="cs-button-solid">{t("home.values.reserve")}</a>
       <div class="cs-spotlight">
         <Image
           src={chefSmall}
@@ -42,11 +43,10 @@ import chef7 from "../../assets/images/chef7.jpg";
           height={154}
         />
         <div class="cs-flex">
-          <span class="cs-name">Renaldi Tan</span>
-          <span class="cs-job">Head Chef</span>
+          <span class="cs-name">{t("home.values.chefName")}</span>
+          <span class="cs-job">{t("home.values.chefJob")}</span>
           <p class="cs-flex-text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor.
+            {t("home.values.chefDescription")}
           </p>
         </div>
       </div>
@@ -60,9 +60,9 @@ import chef7 from "../../assets/images/chef7.jpg";
         width={116}
         height={124}
       />
-      <span class="cs-tagline">Today's Special</span>
-      <h2 class="cs-h2">Seared Steak Special</h2>
-      <p class="cs-desc">Lorem ipsum dolor sit amet, consectetur</p>
+      <span class="cs-tagline">{t("home.values.todaysSpecial")}</span>
+      <h2 class="cs-h2">{t("home.values.specialTitle")}</h2>
+      <p class="cs-desc">{t("home.values.specialDescription")}</p>
       <Picture
         src={steak}
         pictureAttributes={{ class: "cs-picture" }}

@@ -1,22 +1,24 @@
 ---
 import { Picture } from "astro:assets";
+import { useTranslations } from "../../i18n/index";
 
 // Stitch: Contained
 // Link: https://codestitch.app/app/dashboard/stitches/52
 
 import cabinets from "../../assets/images/cabinets.jpg";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="cta-51">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Contact Us</span>
-      <h2 class="cs-title">Get It Done With Us Today</h2>
+      <span class="cs-topper">{t("reservations.cta.topper")}</span>
+      <h2 class="cs-title">{t("reservations.cta.title")}</h2>
       <p class="cs-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis at sit
-        pellentesque molestie. Diam, adipiscing ultrices eu turpis gravida.
+        {t("reservations.cta.description")}
       </p>
-      <a href="" class="cs-button-solid">Gret A Free Quote</a>
+      <a href="" class="cs-button-solid">{t("reservations.cta.button")}</a>
     </div>
   </div>
   <Picture
