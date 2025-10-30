@@ -11,7 +11,7 @@ export default defineConfig({
     experimentalLayout: "constrained",
   },
   i18n: {
-    locales: ["en", "nl"],
+    locales: ["en", "nl", "fr", "de"],
     defaultLocale: "en",
   },
 });

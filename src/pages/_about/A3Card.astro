@@ -1,0 +1,235 @@
+---
+import { Picture, Image } from "astro:assets";
+
+// Stitch: 3 Card
+// Link: https://codestitch.app/app/dashboard/stitches/1020
+
+import Ornament from "../../assets/images/Ornament.svg";
+import chef1 from "../../assets/images/chef1.jpg";
+import chef2 from "../../assets/images/chef2.jpg";
+import chef3 from "../../assets/images/chef3.jpg";
+---
+
+<section id="meet-us-1020">
+  <div class="cs-container">
+    <div class="cs-content">
+      <Image
+        src={Ornament}
+        class={"cs-graphic"}
+        aria-hidden="true"
+        alt="chef"
+        width={456}
+        height={31}
+      />
+      <h2 class="cs-title">Meet Our Team</h2>
+      <p class="cs-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+        veniam, quis nostrud exercitation ullamco.
+      </p>
+    </div>
+    <ul class="cs-card-group">
+      <li class="cs-item">
+        <Picture
+          src={chef1}
+          pictureAttributes={{ class: "cs-picture" }}
+          aria-hidden="true"
+          alt="chef"
+          width={305}
+          height={335}
+        />
+        <div class="cs-info">
+          <span class="cs-name">Zaki Deanra</span>
+          <span class="cs-job">Head Chef</span>
+        </div>
+      </li>
+      <li class="cs-item">
+        <Picture
+          src={chef2}
+          pictureAttributes={{ class: "cs-picture" }}
+          aria-hidden="true"
+          alt="chef"
+          width={305}
+          height={335}
+        />
+        <div class="cs-info">
+          <span class="cs-name">Zaki Deanra</span>
+          <span class="cs-job">Head Chef</span>
+        </div>
+      </li>
+      <li class="cs-item">
+        <Picture
+          src={chef3}
+          pictureAttributes={{ class: "cs-picture" }}
+          aria-hidden="true"
+          alt="chef"
+          width={305}
+          height={335}
+        />
+        <div class="cs-info">
+          <span class="cs-name">Zaki Deanra</span>
+          <span class="cs-job">Head Chef</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style lang="scss">
+  /*-- -------------------------- -->
+<---       Meet The Team        -->
+<--- -------------------------- -*/
+
+  /* Mobile - 360px */
+  @media only screen and (min-width: 0rem) {
+    #meet-us-1020 {
+      padding: var(--sectionPadding);
+
+      .cs-container {
+        width: 100%;
+        max-width: calc(1280 / 16 * 1rem);
+        margin: auto;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        /* 48px - 64px */
+        gap: clamp(3rem, 6vw, 4rem);
+      }
+
+      .cs-container {
+        width: 100%;
+        max-width: calc(1280 / 16 * 1rem);
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* 48px - 64px */
+        gap: clamp(3rem, 6vw, 4rem);
+      }
+
+      .cs-content {
+        /* set text align to left if content needs to be left aligned */
+        text-align: center;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        /* centers content horizontally, set to flex-start to left align */
+        align-items: center;
+      }
+
+      .cs-graphic {
+        width: 100%;
+        max-width: calc(456 / 16 * 1rem);
+        margin: 0 0 calc(16 / 16 * 1rem) 0;
+      }
+      .cs-card-group {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        /* 16px - 20px */
+        gap: clamp(1rem, 2vw, 1.25rem);
+      }
+
+      .cs-item {
+        list-style: none;
+        width: 100%;
+        max-width: calc(413 / 16 * 1rem);
+        position: relative;
+        z-index: 1;
+
+        &:hover {
+          .cs-picture {
+            background-color: #000;
+            img {
+              transform: scale(1.1);
+              opacity: 0.6;
+            }
+          }
+        }
+      }
+
+      .cs-info {
+        width: 85.5%;
+        /* 16px - 24px */
+        padding: clamp(1rem, 2vw, 1.5rem);
+        margin: calc(-60 / 16 * 1rem) auto 0;
+        box-sizing: border-box;
+        background-color: #f7f7f7;
+        border-top: 4px solid var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 10;
+      }
+
+      .cs-name {
+        /* 16px - 25px */
+        font-size: clamp(1rem, 2vw, 1.5625rem);
+        font-weight: 700;
+        line-height: 1.2em;
+        /* 4px - 8px */
+        margin: 0 0 clamp(0.25rem, 1vw, 0.5rem);
+        color: var(--headerColor);
+        display: block;
+        transition: color 0.3s;
+      }
+
+      .cs-job {
+        /* 14px - 16px */
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+        line-height: 1.5em;
+        color: var(--bodyTextColor);
+        display: block;
+      }
+
+      .cs-picture {
+        width: 100%;
+        /* 246px - 500px */
+        height: clamp(15.375rem, 40vw, 32.25rem);
+        overflow: hidden;
+        display: block;
+        position: relative;
+        transition: background-color 0.3s;
+        z-index: -1;
+
+        img {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          /* makes it behave like a background imahe */
+          object-fit: cover;
+          /* makes the image position itself at the top of the parent */
+          object-position: top;
+          transition:
+            transform 0.6s,
+            opacity 0.3s;
+        }
+      }
+    }
+  }
+
+  /* Tablet - 768px */
+  @media only screen and (min-width: 48rem) {
+    #meet-us-1020 {
+      .cs-card-group {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        width: 100%;
+      }
+
+      .cs-item {
+        grid-column: span 4;
+      }
+    }
+  }
+</style>

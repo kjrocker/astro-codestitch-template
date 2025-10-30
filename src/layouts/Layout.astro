@@ -1,4 +1,6 @@
 ---
+import A2Column from "../pages/_index/A2Column.astro";
+import Dropdown from "../pages/_index/Dropdown.astro";
 import "../styles/global.css";
 ---
 
@@ -12,7 +14,9 @@ import "../styles/global.css";
     <title>Astro Basics</title>
   </head>
   <body>
+    <Dropdown />
     <slot />
+    <A2Column />
   </body>
 </html>
 
