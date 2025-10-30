@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Claude Code service for dangerous/permissive development
+  claude:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: former-fusion-claude
+    volumes:
+      # Mount source code for full access
+      - .:/app
+      # Use named volume for node_modules to avoid conflicts
+      - node_modules:/app/node_modules
+      # Persist Claude config and settings
+      - ~/.claude:/root/.claude
+    environment:
+      # Enable dangerous mode for unrestricted operations
+      - CLAUDE_DANGEROUS_MODE=true
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - NODE_ENV=development
+    # Default to bash shell - run `claude` command inside
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+    # Optionally expose Astro dev port if Claude starts dev server
+    ports:
+      - "4321:4321"
+
+volumes:
+  node_modules:
