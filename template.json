@@ -1,18 +1,32 @@
 {
   "index": [
-    "https://codestitch.app/app/dashboard/stitches/2445",
-    "https://codestitch.app/app/dashboard/stitches/2436",
-    "https://codestitch.app/app/dashboard/stitches/2437",
-    "https://codestitch.app/app/dashboard/stitches/2438",
-    "https://codestitch.app/app/dashboard/stitches/2434",
-    "https://codestitch.app/app/dashboard/stitches/2438"
+    "https://codestitch.app/app/dashboard/stitches/1000",
+    "https://codestitch.app/app/dashboard/stitches/997",
+    "https://codestitch.app/app/dashboard/stitches/1034",
+    "https://codestitch.app/app/dashboard/stitches/1032",
+    "https://codestitch.app/app/dashboard/stitches/1033",
+    "https://codestitch.app/app/dashboard/stitches/52",
+    "https://codestitch.app/app/dashboard/stitches/1862"
   ],
   "about": [
-    "https://codestitch.app/app/dashboard/stitches/2438",
-    "https://codestitch.app/app/dashboard/stitches/2436"
+    "https://codestitch.app/app/dashboard/stitches/1004",
+    "https://codestitch.app/app/dashboard/stitches/1015",
+    "https://codestitch.app/app/dashboard/stitches/1020",
+    "https://codestitch.app/app/dashboard/stitches/52"
   ],
-  "test": [
-    "https://codestitch.app/app/dashboard/stitches/2434",
-    "https://codestitch.app/app/dashboard/stitches/2436"
+  "menu": [
+    "https://codestitch.app/app/dashboard/stitches/1004",
+    "https://codestitch.app/app/dashboard/stitches/1038",
+    "https://codestitch.app/app/dashboard/stitches/52"
+  ],
+  "reservations": [
+    "https://codestitch.app/app/dashboard/stitches/1004",
+    "https://codestitch.app/app/dashboard/stitches/568",
+    "https://codestitch.app/app/dashboard/stitches/52"
+  ],
+  "contact": [
+    "https://codestitch.app/app/dashboard/stitches/1004",
+    "https://codestitch.app/app/dashboard/stitches/568",
+    "https://codestitch.app/app/dashboard/stitches/52"
   ]
 }
