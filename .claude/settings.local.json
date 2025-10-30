@@ -4,7 +4,9 @@
       "Bash(pnpm build:*)",
       "WebFetch(domain:github.com)",
       "Bash(pnpm exec prettier:*)",
-      "Bash(pnpm exec tsc:*)"
+      "Bash(pnpm exec tsc:*)",
+      "Bash(test:*)",
+      "Bash(./trans:*)"
     ]
   },
   "outputStyle": "default"
