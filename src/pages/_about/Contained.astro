@@ -7,7 +7,7 @@ import { Picture } from "astro:assets";
 import cabinets from "../../assets/images/cabinets.jpg";
 ---
 
-<section id="cta-52">
+<section id="cta-51">
   <div class="cs-container">
     <div class="cs-content">
       <span class="cs-topper">Contact Us</span>
@@ -18,26 +18,21 @@ import cabinets from "../../assets/images/cabinets.jpg";
       </p>
       <a href="" class="cs-button-solid">Gret A Free Quote</a>
     </div>
-
-    <Picture
-      src={cabinets}
-      pictureAttributes={{ class: "cs-picture" }}
-      alt="cabinets"
-      width={1920}
-      height={1280}
-      aria-hidden="true"
-    />
   </div>
+  <Picture
+    src={cabinets}
+    pictureAttributes={{ class: "cs-picture" }}
+    alt="cabinets"
+    width={1920}
+    height={1280}
+    aria-hidden="true"
+  />
 </section>
 
 <style lang="scss">
-  /*-- -------------------------- -->
-<---            CTA             -->
-<--- -------------------------- -*/
-
   /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
-    #cta-52 {
+    #cta-51 {
       padding: var(--sectionPadding);
       position: relative;
 
@@ -45,36 +40,34 @@ import cabinets from "../../assets/images/cabinets.jpg";
         width: 100%;
         max-width: calc(1280 / 16 * 1rem);
         margin: auto;
-        padding: var(--sectionPadding);
-        /* prevents padding from affecting width and height */
-        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         align-items: center;
         /* 48px - 64px */
         gap: clamp(3rem, 6vw, 4rem);
-        position: relative;
       }
 
       .cs-content {
         /* set text align to left if content needs to be left aligned */
         text-align: center;
         width: 100%;
-        max-width: calc(630 / 16 * 1rem);
         display: flex;
         flex-direction: column;
         /* centers content horizontally, set to flex-start to left align */
         align-items: center;
       }
 
-      .cs-title,
-      .cs-text {
+      .cs-title {
         color: var(--bodyTextColorWhite);
       }
 
       .cs-text {
-        margin: 0 0 calc(32 / 16 * 1rem) 0;
+        margin-bottom: calc(16 / 16 * 1rem);
+        color: var(--bodyTextColorWhite);
         opacity: 0.8;
+        &:last-of-type {
+          margin-bottom: calc(32 / 16 * 1rem);
+        }
       }
 
       .cs-button-solid {

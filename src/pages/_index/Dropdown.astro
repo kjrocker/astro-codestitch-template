@@ -11,7 +11,13 @@ import downGold from "../../assets/images/down-gold.svg";
 <header id="cs-navigation">
   <div class="cs-container">
     <a href="" class="cs-logo" aria-label="back to home">
-      <Image src={leafIcon} width={60} height={60} aria-hidden="true" />
+      <Image
+        alt="logo"
+        src={leafIcon}
+        width={60}
+        height={60}
+        aria-hidden="true"
+      />
     </a>
 
     <nav class="cs-nav" role="navigation">
@@ -779,9 +785,9 @@ import downGold from "../../assets/images/down-gold.svg";
 </style>
 <script>
   // add classes for mobile navigation toggling
-  var CSbody = document.querySelector("body");
-  const CSnavbarMenu = document.querySelector("#cs-navigation");
-  const CShamburgerMenu = document.querySelector("#cs-navigation .cs-toggle");
+  var CSbody = document.querySelector("body")!;
+  const CSnavbarMenu = document.querySelector("#cs-navigation")!;
+  const CShamburgerMenu = document.querySelector("#cs-navigation .cs-toggle")!;
 
   CShamburgerMenu.addEventListener("click", function () {
     CShamburgerMenu.classList.toggle("cs-active");
@@ -793,7 +799,7 @@ import downGold from "../../assets/images/down-gold.svg";
 
   // checks the value of aria expanded on the cs-ul and changes it accordingly whether it is expanded or not
   function ariaExpanded() {
-    const csUL = document.querySelector("#cs-expanded");
+    const csUL = document.querySelector("#cs-expanded")!;
     const csExpanded = csUL.getAttribute("aria-expanded");
 
     if (csExpanded === "false") {
@@ -810,15 +816,15 @@ import downGold from "../../assets/images/down-gold.svg";
   document.addEventListener("scroll", (e) => {
     const scroll = document.documentElement.scrollTop;
     if (scroll >= 100) {
-      document.querySelector("body").classList.add("scroll");
+      document.querySelector("body")!.classList.add("scroll");
     } else {
-      document.querySelector("body").classList.remove("scroll");
+      document.querySelector("body")!.classList.remove("scroll");
     }
   });
 
   // mobile nav toggle code
   const dropDowns = Array.from(
-    document.querySelectorAll("#cs-navigation .cs-dropdown"),
+    document.querySelectorAll("#cs-navigation .cs-dropdown")
   );
   for (const item of dropDowns) {
     const onClick = () => {
