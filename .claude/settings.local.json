@@ -6,7 +6,10 @@
       "Bash(pnpm exec prettier:*)",
       "Bash(pnpm exec tsc:*)",
       "Bash(test:*)",
-      "Bash(./trans:*)"
+      "Bash(./trans:*)",
+      "Bash(jq:*)",
+      "Bash(./translate-missing.sh:*)",
+      "Bash(chmod:*)"
     ]
   },
   "outputStyle": "default"

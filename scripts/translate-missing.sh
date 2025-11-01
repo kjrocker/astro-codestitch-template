@@ -76,8 +76,8 @@ trap "rm -f $TEMP_JSON" EXIT
 # Copy original content to temp file
 cp "$CONTENT_JSON" "$TEMP_JSON"
 
-# Get all keys from source language
-SOURCE_KEYS=$(jq -r ".$SOURCE_LANG | keys[]" "$CONTENT_JSON")
+# Get all keys from source language (preserving original order)
+SOURCE_KEYS=$(jq -r ".$SOURCE_LANG | to_entries | .[].key" "$CONTENT_JSON")
 
 # Get all keys from target language (empty array if language doesn't exist)
 TARGET_KEYS=$(jq -r "if .$TARGET_LANG then .$TARGET_LANG | keys[] else empty end" "$CONTENT_JSON")
@@ -86,10 +86,35 @@ TARGET_KEYS=$(jq -r "if .$TARGET_LANG then .$TARGET_LANG | keys[] else empty end
 MISSING_KEYS=$(comm -23 <(echo "$SOURCE_KEYS" | sort) <(echo "$TARGET_KEYS" | sort))
 
 # Count missing keys
-MISSING_COUNT=$(echo "$MISSING_KEYS" | grep -c . || echo "0")
+if [ -z "$MISSING_KEYS" ]; then
+    MISSING_COUNT=0
+else
+    MISSING_COUNT=$(echo "$MISSING_KEYS" | grep -c '^' || echo "0")
+fi
 
 if [ "$MISSING_COUNT" -eq 0 ]; then
     echo -e "${GREEN}✓ No missing keys found. All translations are up to date!${NC}"
+    echo -e "${BLUE}Re-ordering existing keys to match source language...${NC}"
+
+    # Still reorder the keys even if nothing is missing
+    SOURCE_KEY_ORDER=$(jq -r ".$SOURCE_LANG | to_entries | .[].key" "$CONTENT_JSON")
+    SORTED_TARGET=$(jq -n '{}'  )
+
+    while IFS= read -r key; do
+        if [ -z "$key" ]; then
+            continue
+        fi
+
+        if jq -e ".$TARGET_LANG[\"$key\"]" "$TEMP_JSON" > /dev/null 2>&1; then
+            VALUE=$(jq ".$TARGET_LANG[\"$key\"]" "$TEMP_JSON")
+            SORTED_TARGET=$(echo "$SORTED_TARGET" | jq --arg k "$key" --argjson v "$VALUE" '. + {($k): $v}')
+        fi
+    done <<< "$SOURCE_KEY_ORDER"
+
+    jq --argjson sorted "$SORTED_TARGET" ".$TARGET_LANG = \$sorted" "$TEMP_JSON" > "$TEMP_JSON.tmp" && mv "$TEMP_JSON.tmp" "$TEMP_JSON"
+    cp "$TEMP_JSON" "$CONTENT_JSON"
+
+    echo -e "${GREEN}✓ Keys reordered successfully!${NC}"
     exit 0
 fi
 
@@ -145,8 +170,8 @@ done <<< "$MISSING_KEYS"
 # Sort the keys in the target language to match the source order
 echo -e "${BLUE}Sorting keys to match source language order...${NC}"
 
-# Get the order of keys from source language
-SOURCE_KEY_ORDER=$(jq -r ".$SOURCE_LANG | keys[]" "$CONTENT_JSON")
+# Get the order of keys from source language (preserving original order)
+SOURCE_KEY_ORDER=$(jq -r ".$SOURCE_LANG | to_entries | .[].key" "$CONTENT_JSON")
 
 # Rebuild target language object with sorted keys
 SORTED_TARGET=$(jq -n '{}'  )
