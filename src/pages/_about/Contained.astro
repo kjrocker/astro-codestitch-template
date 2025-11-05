@@ -6,6 +6,7 @@ import { useTranslations } from "../../i18n/index";
 
 import SimpleFullWidth from "../../components/call-to-action/SimpleFullWidth.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang } from "../../i18n/languages";
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -16,6 +17,9 @@ const t = useTranslations(Astro.currentLocale);
   description={t("about.cta.description")}
   button={{
     label: t("about.cta.button"),
-    href: getRelativeLocaleUrl(Astro.currentLocale ?? "en", "/reservations"),
+    href: getRelativeLocaleUrl(
+      Astro.currentLocale ?? defaultLang,
+      "/reservations"
+    ),
   }}
 />

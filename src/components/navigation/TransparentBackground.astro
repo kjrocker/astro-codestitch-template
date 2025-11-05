@@ -1,12 +1,12 @@
 ---
+// Stitch: + Dropdown
+// Link: https://codestitch.app/app/dashboard/stitches/1000
 import { Image } from "astro:assets";
 import { isDropdown, type Navigation, type NavigationItem } from "./types";
 
-// Stitch: + Dropdown
-// Link: https://codestitch.app/app/dashboard/stitches/1000
-
 import leafIcon from "../../assets/images/leaf-icon.png";
 import downGold from "../../assets/images/down-gold.svg";
+import LanguagePicker from "../../i18n/LanguagePicker.astro";
 
 interface Props {
   navigation: Navigation;
@@ -14,11 +14,7 @@ interface Props {
   button?: NavigationItem;
 }
 
-const {
-  navigation,
-  homeHref = "/",
-  button,
-} = Astro.props;
+const { navigation, homeHref = "/", button } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
@@ -93,6 +89,7 @@ function isActive(href: string): boolean {
         </ul>
       </div>
     </nav>
+    <LanguagePicker />
     {
       button && (
         <a href={button.href} class="cs-button-solid cs-nav-button">

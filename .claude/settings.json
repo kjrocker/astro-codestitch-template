@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/rename-astro.sh:*)",
+      "Bash(./scripts/replace-string.sh:*)",
+      "Bash(./scripts/translate-missing.sh:*)"
+    ]
+  },
+  "outputStyle": "default"
+}

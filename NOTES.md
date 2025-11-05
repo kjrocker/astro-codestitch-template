@@ -5,8 +5,14 @@
 
 # Process
 
+- [] Add information to `config/site.json`
 - [] Select Navigation
   - [] Add to /components
   - [] Add support for props, isActive, etc.
 - [] Select Footer
-  - [] Add information from `config/site.json`
+- [] Filling out the copy
+  - [] Guided AI for English
+  - [] Give components meaningful names with `./scripts/rename-astro.sh`
+  - [] Extract english content into translation keys
+  - [] Machine-translate those keys with `./scripts/translate.sh`
+

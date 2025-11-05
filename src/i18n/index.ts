@@ -1,9 +1,7 @@
 import ui from "./content.json";
 import When from "./when.astro";
+import { defaultLang, type Locales } from "./languages";
 export { When };
-
-export type Locales = "en" | "nl" | "fr" | "de";
-export const defaultLang = "en";
 
 type Keys = keyof (typeof ui)[typeof defaultLang];
 

@@ -1,0 +1,132 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang, LANGUAGES } from "./languages";
+
+const currentLocale = Astro.currentLocale || defaultLang;
+const currentLabel = LANGUAGES[currentLocale as keyof typeof LANGUAGES];
+---
+
+<div class="language-picker">
+  <button class="language-trigger" type="button" aria-label="Select language">
+    {currentLabel}
+    <svg
+      class="arrow"
+      width="12"
+      height="8"
+      viewBox="0 0 12 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M1 1L6 6L11 1"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
+  <ul class="language-dropdown">
+    {
+      Object.entries(LANGUAGES).map(([lang, label]) => (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(lang, "/")}
+            class={lang === currentLocale ? "active" : ""}
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .language-picker {
+    position: relative;
+    display: inline-block;
+  }
+
+  .language-trigger {
+    background: transparent;
+    color: black;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+  }
+
+  .language-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.4);
+  }
+
+  .arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .language-picker:hover .arrow,
+  .language-picker:focus-within .arrow {
+    transform: rotate(180deg);
+  }
+
+  .language-dropdown {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
+    z-index: 1000;
+  }
+
+  .language-picker:hover .language-dropdown,
+  .language-picker:focus-within .language-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .language-dropdown li {
+    margin: 0;
+  }
+
+  .language-dropdown a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: black;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .language-dropdown a:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .language-dropdown a.active {
+    font-weight: 600;
+  }
+
+  .language-dropdown li:first-child a {
+    border-radius: 4px 4px 0 0;
+  }
+
+  .language-dropdown li:last-child a {
+    border-radius: 0 0 4px 4px;
+  }
+</style>

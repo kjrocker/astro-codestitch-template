@@ -44,13 +44,13 @@ Find and replace strings across all files in `src/`.
 Identify and translate missing i18n keys using translate-shell.
 
 ```bash
-./scripts/translate-missing.sh <source-lang> <target-lang>
+./scripts/translate.sh <source-lang> <target-lang>
 ```
 
 **Examples:**
 ```bash
-./scripts/translate-missing.sh en nl
-./scripts/translate-missing.sh en fr
+./scripts/translate.sh en nl
+./scripts/translate.sh en fr
 ```
 
 - Compares source and target language keys
